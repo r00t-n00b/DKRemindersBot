@@ -3,6 +3,7 @@
 import re
 
 from dkreminders_bot.parsing.parser_lexicon import (
+    RECURRING_INTERVAL_NUMBER_WORDS,
     MONTH_EN,
     VOICE_RU_MONTH_NORMALIZATION_MAP,
     VOICE_SPOKEN_NUMBER_REPLACEMENTS,
@@ -175,23 +176,7 @@ def normalize_gemini_reminder_command_text(text: str) -> str:
     if not s:
         return ""
 
-    number_words = {
-        "одну": "1",
-        "один": "1",
-        "одно": "1",
-        "два": "2",
-        "две": "2",
-        "три": "3",
-        "четыре": "4",
-        "пять": "5",
-        "шесть": "6",
-        "семь": "7",
-        "восемь": "8",
-        "девять": "9",
-        "десять": "10",
-        "одиннадцать": "11",
-        "двенадцать": "12",
-    }
+    number_words = RECURRING_INTERVAL_NUMBER_WORDS
 
     # "каждые полчаса - text" -> "every 30 minutes - text"
     s = re.sub(

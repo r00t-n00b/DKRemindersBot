@@ -3,7 +3,7 @@
 import re
 from typing import Optional
 
-from dkreminders_bot.parsing.parser_lexicon import MONTH_EN, WEEKDAY_EN, WEEKDAY_RU
+from dkreminders_bot.parsing.parser_lexicon import MONTH_EN, WEEKDAY_EN, WEEKDAY_RU, RECURRING_INTERVAL_NUMBER_WORDS
 from dkreminders_bot.parsing.parser_recurring import parse_recurring
 
 
@@ -100,10 +100,10 @@ def normalize_plain_text_reminder_locally(
     # Explicit intervals have an unambiguous boundary before their action text.
     recurring = re.fullmatch(
         r"(?P<expr>(?:каждые?\s+полчаса)|"
-        r"(?:кажд\w*|every)\s+(?:[1-9]\d*\s+)?"
-        r"(?:минуту|минуты|минут|минута|часов|часа|час|дней|дня|недель|недели|месяцев|месяца|minutes?|hours?|days?|weeks?|months?))"
+        rf"(?:кажд\w*|every)\s+(?:(?:[1-9]\d*|{'|'.join(RECURRING_INTERVAL_NUMBER_WORDS)})\s+)?"
+        r"(?:минуту|минуты|минут|минута|часов|часа|час|день|дней|дня|неделю|недель|недели|месяц|месяцев|месяца|год|года|minutes?|hours?|days?|weeks?|months?|year))"
         r"(?:\s+(?P<time>(?:(?:в|at)\s+)?\d{1,2}:\d{2}))?"
-        r"\s+(?:-\s*)?(?P<body>.+)",
+        r"\s+(?:[-–—]\s*)?(?P<body>.+)",
         candidate, flags=re.IGNORECASE,
     )
     if recurring:

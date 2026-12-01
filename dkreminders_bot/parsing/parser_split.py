@@ -40,7 +40,7 @@ def _split_expr_and_text(s: str) -> Tuple[str, str]:
 
 
     # Нормальный путь: есть дефис-разделитель
-    m = re.search(r"\s-\s", raw)
+    m = re.search(r"\s[-–—]\s", raw)
     if m:
         expr = raw[: m.start()].strip()
         text = raw[m.end() :].strip()

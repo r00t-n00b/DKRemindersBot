@@ -78,6 +78,8 @@ Creating an interval series (for example, `/remind every 30 minutes - stretch` o
 
 Pending choices use the additive `recurrence_choices` table. The series mode is stored in the existing template payload; existing rows are not rewritten.
 
+Pending publication (1 December 2026): the existing recurring parser accepts Russian number words (one through twelve), including `каждые две недели` and `каждые шесть месяцев`, alongside numeric forms such as `каждые 2 недели` and `каждые 6 месяцев`. These and the existing calendar phrases `каждый месяц` / `каждый год` work locally in plain text and `/remind`, with `-`, `–`, or `—` before the task. Interval series retain the schedule/completion chooser. Monthly and yearly calendar series retain their existing calendar rules and do not ask for an interval mode; their first occurrence may be today if the configured time has not passed. No schema migration is required.
+
 ## Recent parsing fixes
 
 - Voice recipient validation compares a proposed target against the transcript. An explicit recipient before the schedule can authorize routing to that alias. Names mentioned inside the task are retained as task text. An unconfirmed target produces a clarification message. The guard supports named calendar dates such as 14 декабря, 14 december, and 14 Dec.
@@ -120,7 +122,7 @@ python3.11 -m pytest -q
 Current expected result:
 
 ```text
-1661 passed, 1 skipped
+1695 passed, 1 skipped
 ```
 
 For feature work, tests should cover the full user/business path, not only isolated helpers:

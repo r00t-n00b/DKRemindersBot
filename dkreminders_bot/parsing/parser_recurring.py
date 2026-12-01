@@ -8,6 +8,7 @@ from typing import Any, Dict, Optional, Tuple
 from dkreminders_bot.parsing.parser_lexicon import (
     INTERVAL_UNITS_EN,
     INTERVAL_UNITS_RU,
+    RECURRING_INTERVAL_NUMBER_WORDS,
     MONTH_EN,
     ORDINAL_RU,
     ORDINAL_RU_COMPOUND_TENS,
@@ -100,8 +101,12 @@ def parse_recurring(raw: str, now: datetime, default_time: Optional[Tuple[int, i
             pattern_type = "interval"
             payload = {"value": 2, "unit": "weeks"}
 
-        elif first.startswith("кажд") and second.isdigit() and third in interval_units_ru:
-            value = int(second)
+        elif (
+            first.startswith("кажд")
+            and (second.isdigit() or second in RECURRING_INTERVAL_NUMBER_WORDS)
+            and third in interval_units_ru
+        ):
+            value = int(RECURRING_INTERVAL_NUMBER_WORDS.get(second, second))
             if value <= 0:
                 raise ValueError("Интервал должен быть больше нуля")
             pattern_type = "interval"
