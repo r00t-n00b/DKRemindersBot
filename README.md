@@ -2,7 +2,7 @@
 
 Telegram reminder bot deployed on Fly.io.
 
-Documentation reconciled on 28 November 2026 against production **v412**, commit **c76f0c4**.
+Documentation reconciled on 1 December 2026 against production **v413**, commit **4c7f1b5**.
 
 The bot supports one-off and recurring reminders, natural-language text and voice input, reply/forward-context reminders, snooze/reschedule/done flows, personal self-reminders from group chats, group and user aliases, timezone-aware scheduling, and undo for delete actions.
 
@@ -78,7 +78,7 @@ Creating an interval series (for example, `/remind every 30 minutes - stretch` o
 
 Pending choices use the additive `recurrence_choices` table. The series mode is stored in the existing template payload; existing rows are not rewritten.
 
-Pending publication (1 December 2026): the existing recurring parser accepts Russian number words (one through twelve), including `каждые две недели` and `каждые шесть месяцев`, alongside numeric forms such as `каждые 2 недели` and `каждые 6 месяцев`. These and the existing calendar phrases `каждый месяц` / `каждый год` work locally in plain text and `/remind`, with `-`, `–`, or `—` before the task. Interval series retain the schedule/completion chooser. Monthly and yearly calendar series retain their existing calendar rules and do not ask for an interval mode; their first occurrence may be today if the configured time has not passed. No schema migration is required.
+Published in v413 (1 December 2026): the existing recurring parser accepts Russian number words (one through twelve), including `каждые две недели` and `каждые шесть месяцев`, alongside numeric forms such as `каждые 2 недели` and `каждые 6 месяцев`. These and the existing calendar phrases `каждый месяц` / `каждый год` work locally in plain text and `/remind`, with `-`, `–`, or `—` before the task. Interval series retain the schedule/completion chooser. Monthly and yearly calendar series retain their existing calendar rules and do not ask for an interval mode; their first occurrence may be today if the configured time has not passed. No schema migration is required.
 
 ## Recent parsing fixes
 
