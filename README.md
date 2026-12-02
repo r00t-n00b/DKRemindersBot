@@ -2,7 +2,7 @@
 
 Telegram reminder bot deployed on Fly.io.
 
-Documentation reconciled on 1 December 2026 against production **v413**, commit **4c7f1b5**.
+Documentation reconciled on 2 December 2026 against production **v414**, commit **27a3a5b**.
 
 The bot supports one-off and recurring reminders, natural-language text and voice input, reply/forward-context reminders, snooze/reschedule/done flows, personal self-reminders from group chats, group and user aliases, timezone-aware scheduling, and undo for delete actions.
 
@@ -88,7 +88,7 @@ Published in v413 (1 December 2026): the existing recurring parser accepts Russi
 
 These changes were published in v405–v408 and are covered by handler-to-storage regression tests with simulated recognition responses. Real audio recognition remains part of Telegram smoke testing.
 
-Pending publication (2 December 2026): an explicit recurrence rule no longer requires a dash before its task. `/remind каждый день в 09:30 дать витамин Д малому` creates the existing daily calendar series at 09:30. The same rule/task parser serves plain text, interval rules, simple recurrence aliases, and weekday rules. Command target aliases, groups, and bulk input retain their existing scope. Dashes inside task text are preserved. Missing tasks and invalid explicit times are rejected; calendar/interval recurrence behavior is unchanged.
+Published in v414 (2 December 2026): an explicit recurrence rule no longer requires a dash before its task. `/remind каждый день в 09:30 дать витамин Д малому` creates the existing daily calendar series at 09:30. The same rule/task parser serves plain text, interval rules, simple recurrence aliases, and weekday rules. Command target aliases, groups, and bulk input retain their existing scope. Dashes inside task text are preserved. Missing tasks and invalid explicit times are rejected; calendar/interval recurrence behavior is unchanged.
 
 ## Current architecture
 
