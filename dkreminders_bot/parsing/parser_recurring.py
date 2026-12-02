@@ -22,6 +22,7 @@ from dkreminders_bot.parsing.parser_lexicon import (
 )
 from dkreminders_bot.parsing.parser_recurring_schedule import compute_next_occurrence
 from dkreminders_bot.parsing.parser_split import _split_expr_and_text
+from dkreminders_bot.parsing.parser_recurring_split import split_recurring_input
 from dkreminders_bot.parsing.parser_time_tokens import _extract_time_from_tokens
 
 
@@ -54,7 +55,7 @@ def parse_recurring(raw: str, now: datetime, default_time: Optional[Tuple[int, i
     - еженедельно - текст
     - ежемесячно - текст
     """
-    expr, text = _split_expr_and_text(raw)
+    expr, text = split_recurring_input(raw) or _split_expr_and_text(raw)
     expr_lower = expr.lower().strip()
     tokens = expr_lower.split()
     if not tokens:

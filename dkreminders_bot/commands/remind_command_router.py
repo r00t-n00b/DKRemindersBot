@@ -117,10 +117,6 @@ async def handle_remind_command(update, context, deps) -> None:
     if group_prefix_rejected:
         return
 
-    if is_recurring_missing_dash_candidate(raw_args) and not any(separator in raw_args for separator in (" - ", " – ", " — ")):
-        await safe_reply(message, msg_recurring_missing_dash(is_private))
-        return
-
     target_resolution = await resolve_remind_target_and_args(
         is_private=is_private,
         raw_args=raw_args,

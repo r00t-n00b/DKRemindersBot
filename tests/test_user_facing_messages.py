@@ -114,7 +114,7 @@ def test_group_username_error_message_is_not_misleading(main_module):
     assert "/remind 02.02 - текст @someone" not in msg
 
 
-def test_recurring_missing_dash_uses_human_message(main_module, monkeypatch):
+def test_recurring_without_dash_offers_interval_mode(main_module, monkeypatch):
     m = main_module
     monkeypatch.setattr(m, "Chat", FakePrivateChat)
 
@@ -130,7 +130,8 @@ def test_recurring_missing_dash_uses_human_message(main_module, monkeypatch):
 
     assert message.replies
     reply, kwargs = message.replies[0]
-    assert reply == m.msg_recurring_missing_dash(is_private=True)
+    assert "Как повторять?" in reply
+    assert kwargs.get("reply_markup") is not None
     assert "Не смог понять дату и текст" not in reply
 
 
@@ -177,7 +178,7 @@ def test_group_recurring_missing_dash_does_not_suggest_plain_text_remind(main_mo
     assert "/remind <alias> every hour - привет" in msg
 
 
-def test_group_recurring_missing_dash_runtime_message_is_group_aware(main_module):
+def test_group_recurring_without_dash_offers_interval_mode(main_module):
     m = main_module
 
     message = FakeReminderMessageForRecurring("/remind every hour привет")
@@ -192,7 +193,7 @@ def test_group_recurring_missing_dash_runtime_message_is_group_aware(main_module
 
     assert message.replies
     reply, _ = message.replies[0]
-    assert reply == m.msg_recurring_missing_dash(is_private=False)
+    assert "Как повторять?" in reply
     assert "напомни каждый час - привет" not in reply
 
 

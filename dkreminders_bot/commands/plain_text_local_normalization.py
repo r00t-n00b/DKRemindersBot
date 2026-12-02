@@ -3,8 +3,9 @@
 import re
 from typing import Optional
 
-from dkreminders_bot.parsing.parser_lexicon import MONTH_EN, WEEKDAY_EN, WEEKDAY_RU, RECURRING_INTERVAL_NUMBER_WORDS
+from dkreminders_bot.parsing.parser_lexicon import MONTH_EN, WEEKDAY_EN, WEEKDAY_RU
 from dkreminders_bot.parsing.parser_recurring import parse_recurring
+from dkreminders_bot.parsing.parser_recurring_split import split_recurring_input
 
 
 RU_MONTHS = (
@@ -97,28 +98,16 @@ def normalize_plain_text_reminder_locally(
             parse_date_time_smart=parse_date_time_smart, get_now=get_now,
         )
 
-    # Explicit intervals have an unambiguous boundary before their action text.
-    recurring = re.fullmatch(
-        r"(?P<expr>(?:каждые?\s+полчаса)|"
-        rf"(?:кажд\w*|every)\s+(?:(?:[1-9]\d*|{'|'.join(RECURRING_INTERVAL_NUMBER_WORDS)})\s+)?"
-        r"(?:минуту|минуты|минут|минута|часов|часа|час|день|дней|дня|неделю|недель|недели|месяц|месяцев|месяца|год|года|minutes?|hours?|days?|weeks?|months?|year))"
-        r"(?:\s+(?P<time>(?:(?:в|at)\s+)?\d{1,2}:\d{2}))?"
-        r"\s+(?:[-–—]\s*)?(?P<body>.+)",
-        candidate, flags=re.IGNORECASE,
-    )
-    if recurring:
-        expr = recurring.group("expr")
-        if "полчаса" in expr.lower():
-            expr = "every 30 minutes"
-        if recurring.group("time"):
-            expr += " " + recurring.group("time")
-        normalized = f"{expr} - {recurring.group('body')}"
-        try:
+    # Use the same rule/task boundary as /remind, without an AI round trip.
+    try:
+        recurring = split_recurring_input(candidate)
+        if recurring:
+            expr, body = recurring
+            normalized = f"{expr} - {body}"
             parse_recurring(normalized, get_now())
-        except ValueError:
-            pass
-        else:
             return normalized
+    except ValueError:
+        pass
 
     # Deterministic Russian relative reminders without dash:
     # - "напомни через неделю трансфернуть всех кто ценный"

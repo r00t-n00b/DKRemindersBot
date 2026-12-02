@@ -139,18 +139,18 @@ def test_remind_command_routes_recurring_aliases_to_recurring_parser(main_module
         assert reminder["template_id"] == 501
 
 
-def test_recurring_aliases_without_dash_show_recurring_hint(main_module):
+def test_recurring_aliases_without_task_show_parse_hint(main_module):
     m = main_module
 
     for raw in [
-        "/remind hourly smoke hourly",
-        "/remind daily smoke daily",
-        "/remind weekly smoke weekly",
-        "/remind monthly smoke monthly",
-        "/remind ежечасно smoke hourly ru",
-        "/remind ежедневно smoke daily ru",
-        "/remind еженедельно smoke weekly ru",
-        "/remind ежемесячно smoke monthly ru",
+        "/remind hourly",
+        "/remind daily",
+        "/remind weekly",
+        "/remind monthly",
+        "/remind ежечасно",
+        "/remind ежедневно",
+        "/remind еженедельно",
+        "/remind ежемесячно",
     ]:
         message = FakeMessage(raw)
         update = SimpleNamespace(
@@ -163,7 +163,7 @@ def test_recurring_aliases_without_dash_show_recurring_hint(main_module):
         m.asyncio.run(m.remind_command(update, context))
 
         assert message.replies
-        assert message.replies[-1][0] == m.msg_recurring_missing_dash(is_private=True)
+        assert message.replies[-1][0] == m.msg_recurring_parse_failed(is_private=True)
 
 
 def _expected_for_simple_alias(alias, main_module):
@@ -238,13 +238,13 @@ def test_all_simple_recurring_aliases_from_lexicon_route_through_remind_command(
         assert reminder["template_id"] == 501
 
 
-def test_all_simple_recurring_aliases_from_lexicon_without_dash_show_hint(main_module):
+def test_all_simple_recurring_aliases_from_lexicon_without_task_show_hint(main_module):
     from dkreminders_bot.parsing.parser_lexicon import RECURRING_SIMPLE_ALIASES
 
     m = main_module
 
     for alias in sorted(RECURRING_SIMPLE_ALIASES):
-        raw = f"/remind {alias} smoke {alias}"
+        raw = f"/remind {alias}"
         message = FakeMessage(raw)
         update = SimpleNamespace(
             effective_message=message,
@@ -256,4 +256,4 @@ def test_all_simple_recurring_aliases_from_lexicon_without_dash_show_hint(main_m
         m.asyncio.run(m.remind_command(update, context))
 
         assert message.replies
-        assert message.replies[-1][0] == m.msg_recurring_missing_dash(is_private=True)
+        assert message.replies[-1][0] == m.msg_recurring_parse_failed(is_private=True)

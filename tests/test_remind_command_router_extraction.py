@@ -70,7 +70,6 @@ def test_remind_command_router_contains_expected_flow():
     required = [
         "extract_after_command(",
         "reject_group_remind_target_prefix_if_needed(",
-        "is_recurring_missing_dash_candidate(",
         "resolve_remind_target_and_args(",
         "dispatch_remind_creation(",
     ]

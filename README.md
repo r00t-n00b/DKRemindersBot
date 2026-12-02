@@ -88,6 +88,8 @@ Published in v413 (1 December 2026): the existing recurring parser accepts Russi
 
 These changes were published in v405–v408 and are covered by handler-to-storage regression tests with simulated recognition responses. Real audio recognition remains part of Telegram smoke testing.
 
+Pending publication (2 December 2026): an explicit recurrence rule no longer requires a dash before its task. `/remind каждый день в 09:30 дать витамин Д малому` creates the existing daily calendar series at 09:30. The same rule/task parser serves plain text, interval rules, simple recurrence aliases, and weekday rules. Command target aliases, groups, and bulk input retain their existing scope. Dashes inside task text are preserved. Missing tasks and invalid explicit times are rejected; calendar/interval recurrence behavior is unchanged.
+
 ## Current architecture
 
 `main.py` is intentionally kept as the composition root:
@@ -122,7 +124,7 @@ python3.11 -m pytest -q
 Current expected result:
 
 ```text
-1695 passed, 1 skipped
+1739 passed, 1 skipped
 ```
 
 For feature work, tests should cover the full user/business path, not only isolated helpers:
